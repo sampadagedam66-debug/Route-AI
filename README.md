@@ -1,196 +1,131 @@
-# ✈️ Route AI
+# ✈️ Route AI — Intelligent AI Travel-Planning Platform
 
-### AI-Powered Travel Planning Assistant
+**Plan less. Explore more.**
 
-Route AI is an AI-powered travel planning application built with **Python, Streamlit, and Google Generative AI**. It helps users create personalized travel plans based on their destination, preferences, budget, duration, and travel requirements.
-
----
-
-## 🌍 About Route AI
-
-Planning a trip often requires researching destinations, transportation, accommodation, activities, food, budget, and other travel requirements.
-
-**Route AI brings these planning tasks together in one simple and interactive application.**
-
-Users provide their travel preferences, and Route AI uses Generative AI to create a personalized travel plan with useful recommendations and a structured itinerary.
+Route AI is a modular Python + Streamlit + Google Gemini travel-planning platform that transforms natural travel preferences (typed or spoken) into structured day-by-day itineraries, dynamic INR budget allocations, interactive OpenStreetMap routes, Open-Meteo weather-aware advice, personalized packing checklists, plan comparisons, and PDF/text exports.
 
 ---
 
-##  Features
+## Overview & Problem Statement
 
-* 🗺️ **Personalized Itineraries**
-  Generate structured day-by-day travel plans based on user preferences.
-
-* 💰 **Budget-Based Planning**
-  Create travel recommendations according to the user's selected budget.
-
-* 🏨 **Accommodation Suggestions**
-  Get accommodation recommendations suitable for the planned trip.
-
-* 🚗 **Transportation Planning**
-  Receive transportation suggestions for travelling between destinations.
-
-* 🍜 **Food Recommendations**
-  Discover food and dining recommendations based on the destination.
-
-* 🎯 **Activity & Attraction Recommendations**
-  Get suggestions for popular attractions, activities, and experiences.
-
-* 🎒 **Smart Packing List**
-  Generate a useful packing checklist based on the trip.
-
-* 📋 **Structured Travel Plan**
-  Receive the generated information in an organized and easy-to-follow format.
+Planning a trip typically requires juggling spreadsheets for budgets, separate weather forecasts, maps, packing lists, and scattered notes. **Route AI** unifies these workflows in one responsive dark-themed interface while keeping a strict boundary between **estimated planning allocations** and **live verified prices**.
 
 ---
 
-## 🛠️ Tech Stack
+## Key Features
 
-| Technology              | Purpose                             |
-| ----------------------- | ----------------------------------- |
-|  Python               | Application development             |
-|  Streamlit            | Web application framework           |
-|  Google Generative AI | AI-powered travel planning          |
-|  python-dotenv        | Environment variable management     |
-|  Git & GitHub         | Version control and project hosting |
+- **Structured Day-by-Day Itineraries**: Individual Day Cards with Morning, Afternoon, and Evening slots, meal/rest breaks, and one-click **Regenerate Day** (with Accept/Reject preview).
+- **Dynamic INR Budget Engine**: Splits your custom INR budget across **Accommodation**, **Food**, **Transport**, **Activities**, and **Emergency & Miscellaneous** with per-day, per-person metrics and mismatch alerts.
+- **Interactive Travel Map**: Folium + OpenStreetMap map with numbered stop markers, day filters, popups, legend, and external Google Maps directions links.
+- **Weather-Aware Planning**: Open-Meteo integration showing live 7-day forecasts (temperatures, rain probability, warnings, indoor backup ideas) and honest seasonal notes for trips >7 days away.
+- **Smart Itinerary Optimizer**: Nearest-neighbor spatial clustering to reduce backtracking, with **Relaxed** and **Activity-focused** pace modes.
+- **AI Trip Companion**: Context-aware Gemini chatbot with suggested prompts, chat history, and clear verification reminders.
+- **Smart Packing Assistant**: Interactive category checkboxes with live packing progress.
+- **Multi-Plan Comparison**: Side-by-side cards and table comparing Budget-focused, Comfort-focused, Experience-focused, Relaxed, Adventure-oriented, and Culture-oriented approaches.
+- **Voice-Based Planning**: Built-in audio recorder (`st.audio_input`) with Gemini transcription, preference extraction, and editable review before generation.
+- **Export & Share**: Clean `.txt`, formatted `.pdf` (`fpdf2`), and copy-ready shareable trip summaries.
 
 ---
 
-##  How It Works
+## Technology Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| Frontend UI | Streamlit (`1.65.0`), Custom Dark Glassmorphic CSS |
+| AI Engine | Google Gemini (`google-genai==2.28.0`, default `gemini-3.5-flash-lite`) |
+| Validation & Models | Pydantic (`2.13.5`) |
+| Maps & Geocoding | Folium (`1.0.0`), `streamlit-folium`, OpenStreetMap Nominatim |
+| Weather | Open-Meteo Geocoding & Forecast API |
+| Export | `fpdf2` (`2.9.0`) |
+| Testing | `pytest` (`9.2.0`) |
+
+---
+
+## Architecture
 
 ```text
-User Input
-    ↓
-Travel Preferences
-    ↓
-Route AI
-    ↓
-Google Generative AI
-    ↓
-AI Processing
-    ↓
-Personalized Travel Plan
-    ↓
-Itinerary & Recommendations
+route-ai/
+├── app.py                              # Main Streamlit entry point & tab orchestration
+├── requirements.txt                    # Pinned Python dependencies
+├── .env.example                        # Environment variable template
+├── .gitignore
+├── .streamlit/config.toml              # Dark theme configuration
+├── config/settings.py                  # Secrets, constants & secret-redacting logger
+├── backend/
+│   ├── models/schemas.py               # Pydantic data contracts
+│   ├── validators/trip_validator.py    # Input, date, traveler & INR budget validation
+│   ├── utils/text_utils.py             # Formatting, filename sanitization & demo builder
+│   └── services/
+│       ├── gemini_service.py           # Resilient Gemini client (retries, timeouts, typed errors)
+│       ├── budget_service.py           # Dynamic INR budget allocation & alerts
+│       ├── weather_service.py          # Open-Meteo weather & indoor/packing hints
+│       ├── map_service.py              # Nominatim geocoding & Folium map builder
+│       ├── optimization_service.py     # Spatial clustering & pace optimizer
+│       ├── itinerary_service.py        # Generation, refinement, day regen & comparison
+│       └── export_service.py           # Text, share summary & PDF exporter
+├── frontend/
+│   ├── styles/theme.py                 # Responsive dark SaaS CSS
+│   └── components/                     # Dashboard, Form, Itinerary, Map/Weather, Packing/Compare, Chat
+└── tests/                              # Unit tests (validators, budget, optimizer, export, Gemini)
 ```
 
 ---
 
-##  Getting Started
+## Windows 11 Setup & Running Locally
 
-### Prerequisites
-
-Make sure you have the following installed:
-
-* Python 3.x
-* pip
-* Git
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/sampadagedam66-debug/route-ai.git
-```
-
-### 2. Navigate to the Project
-
-```bash
-cd route-ai
-```
-
-### 3. Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate the virtual environment on Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### 4. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 5. Configure the Environment
-
-Create a `.env` file in the project directory and add the required Google Generative AI API configuration.
-
-```env
-GEMINI_API_KEY=your_api_key_here
-```
-
-### 6. Run the Application
-
-```bash
-streamlit run app.py
-```
-
-The Route AI application will open in your default web browser.
+1. **Open the project in VS Code** and open a PowerShell terminal.
+2. **Create & activate a virtual environment**:
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+3. **Install dependencies**:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+4. **Configure environment variables**:
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Edit `.env` and add your key from [Google AI Studio](https://aistudio.google.com/apikey):
+   ```env
+   GEMINI_API_KEY=your_actual_api_key_here
+   GEMINI_MODEL=gemini-3.5-flash-lite
+   ```
+5. **Run Route AI**:
+   ```powershell
+   streamlit run app.py
+   ```
 
 ---
 
-## 🎯 Project Objectives
+## Deploying to Streamlit Community Cloud
 
-The main objectives of Route AI are to:
-
-* Simplify the travel planning process.
-* Provide personalized travel recommendations using Generative AI.
-* Generate structured and practical travel itineraries.
-* Combine multiple travel-planning requirements into one application.
-* Gain practical experience in Python and Generative AI development.
-* Build a real-world AI-powered application using Streamlit.
-
----
-
-## 🧠 Key Learning
-
-Building Route AI provided practical experience with:
-
-* Python application development
-* Streamlit web applications
-* Generative AI APIs
-* Prompt engineering
-* Environment variables
-* API integration
-* Git and GitHub
-* User-input processing
-* AI-generated structured responses
-* Building and deploying practical AI applications
+1. Push your repository to GitHub (verify `.env` is **not** committed via `git status`).
+2. Sign in to [share.streamlit.io](https://share.streamlit.io) and click **New app**.
+3. Select your repository, branch (`main`), and main file path (`app.py`).
+4. Open **Advanced settings → Secrets** and add:
+   ```toml
+   GEMINI_API_KEY = "your_actual_api_key_here"
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
+   ```
+5. Click **Deploy**.
 
 ---
 
-## 🔮 Future Enhancements
+## Testing
 
-Potential improvements for future versions include:
+Run the automated test suite:
 
-* 🌐 Real-time travel information
-* 🗺️ Interactive maps
-* 🌦️ Weather-based travel recommendations
-* 💱 Live currency conversion
-* ✈️ Flight and train information
-* 🏨 Real-time accommodation availability
-* 👥 Group trip planning
-* 📱 Improved mobile experience
-* 📍 Location-based recommendations
+```powershell
+pytest -v
+```
 
 ---
 
-## 📌 Project Status
+## Known Limitations & Data Attribution
 
-**🟢 Active Development**
-
-The core AI-powered travel planning functionality is currently implemented and operational.
-
----
-
-## 👩‍💻 Developer
-
-### Sampada
----
-
-This project is developed for **educational and learning purposes**.
+- **Budget & Cost Estimates**: All INR breakdowns are planning estimates, not live hotel/flight/ticket prices.
+- **Map Routing**: Dashed polylines show planned stop sequence; use the integrated Google Maps links for live turn-by-turn road navigation.
+- **Weather**: Live Open-Meteo forecasts cover 7 days ahead; trips further out display planning guidance instead of fabricated forecasts.
+- **Attribution**: Maps & geocoding by OpenStreetMap contributors; weather data by Open-Meteo.

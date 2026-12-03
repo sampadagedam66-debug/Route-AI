@@ -1,9 +1,11 @@
 .venv/
-.env
-__pycache__/
-*.__pyc.env
-*.pyc
 venv/
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
 .streamlit/secrets.toml
 .DS_Store
-
+data/*.json
