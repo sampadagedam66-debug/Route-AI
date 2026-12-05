@@ -17,12 +17,12 @@ Instead of switching between multiple travel applications, users can plan, optim
 
 **Explore Route AI:**
 
-- 🚀 [Live Application](https://route-ai.streamlit.app/)
-- 💻 [GitHub Repository](https://github.com/sampadagedam66-debug/Route-AI)
+-  [Live Application](https://route-ai.streamlit.app/)
+-  [GitHub Repository](https://github.com/sampadagedam66-debug/Route-AI)
 
 ---
 
-## 📌 Table of Contents
+##  Table of Contents
 
 - [Problem Statement](#-problem-statement)
 - [Our Solution](#-our-solution)
@@ -43,7 +43,7 @@ Instead of switching between multiple travel applications, users can plan, optim
 
 ---
 
-## 🎯 Problem Statement
+##  Problem Statement
 
 Planning a multi-day trip or navigating an unfamiliar city often requires travelers to coordinate information across several disconnected platforms.
 
@@ -58,7 +58,7 @@ Travelers typically have to:
 
 These disconnected workflows make trip planning time-consuming and can result in inefficient routes, unrealistic schedules, and poorly distributed budgets.
 
-## 💡 Our Solution
+##  Our Solution
 
 Route AI brings these planning activities together through an intelligent travel-planning workspace.
 
@@ -68,7 +68,7 @@ The platform focuses on making travel plans not just personalized, but also prac
 
 ---
 
-## 🖥️ Product Showcase
+##  Product Showcase
 
 Route AI uses a responsive dark SaaS interface designed around a unified travel-planning experience.
 
@@ -96,7 +96,7 @@ Explore daily activity timelines, trip intelligence scores, budget allocations, 
 
 ---
 
-## 🚀 Key Features
+##  Key Features
 
 ### 1. Smart Trip Planning & Voice Input
 
@@ -186,7 +186,7 @@ Available quick actions include:
 
 ---
 
-## 🔄 How Route AI Works
+##  How Route AI Works
 
 Route AI follows a structured workflow that combines AI-generated recommendations with application-level validation and optimization.
 
@@ -214,7 +214,7 @@ Route AI follows a structured workflow that combines AI-generated recommendation
 
 ---
 
-## 🏗️ System Architecture
+##  System Architecture
 
 Route AI follows a modular architecture that separates the user interface, business logic, external integrations, data validation, and storage.
 
@@ -330,7 +330,7 @@ Pytest-based tests verify core application logic, including validation, budget c
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```text
 route-ai/
@@ -391,7 +391,7 @@ route-ai/
 
 ---
 
-## 💻 Getting Started
+##  Getting Started
 
 Follow these instructions to run Route AI locally on Windows 11.
 
@@ -516,7 +516,7 @@ The suite validates core functionality using unit tests and mocked AI-service sc
 
 ---
 
-## 🧠 Design Decisions
+##  Design Decisions
 
 | Technology | Why It Was Chosen |
 |---|---|
@@ -534,7 +534,7 @@ The overall design prioritizes modularity, maintainability, API separation, and 
 
 ---
 
-## ⚠️ Known Limitations & Data Attribution
+##  Known Limitations & Data Attribution
 
 Route AI combines external data sources and estimated planning logic. The following distinctions are important:
 
@@ -582,7 +582,7 @@ These are potential extensions, not claims about currently implemented functiona
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions, suggestions, and bug reports are welcome.
 
@@ -602,7 +602,7 @@ Please keep API keys and private configuration files out of commits.
 
 ---
 
-## 👩‍💻 Built With
+##  Built With
 
 Route AI was developed as a software engineering project exploring the intersection of artificial intelligence, modular backend development, geospatial optimization, external API integration, and interactive application design.
 
@@ -610,4 +610,4 @@ Route AI was developed as a software engineering project exploring the intersect
 
 ### ✈️ Route AI — Your Journey. Intelligently Planned.
 
-[🚀 Try the Live Application](https://route-ai.streamlit.app/) · [⭐ Explore the GitHub Repository](https://github.com/sampadagedam66-debug/Route-AI)
+[🚀 Try the Live Application](https://route-ai.streamlit.app/) · [ Explore the GitHub Repository](https://github.com/sampadagedam66-debug/Route-AI)
