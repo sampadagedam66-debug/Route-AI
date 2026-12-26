@@ -123,6 +123,10 @@ def render_group_travel_page() -> None:
         if st.button("Apply Group Profile to Trip Planner →", type="primary", use_container_width=True):
             st.session_state.form_travelers = group_size
             st.session_state.form_style = blended["recommended_style"]
+            st.session_state.form_pace = blended["recommended_pace"]
+            st.session_state.form_interests = [
+                i for i in blended["shared_interests"] if i in INTEREST_OPTIONS
+            ]
             st.session_state.pending_page = "Plan Journey"
             st.toast("Group profile applied to planner!", icon="👥")
             st.rerun()

@@ -16,6 +16,7 @@ from backend.services.gemini_service import GeminiServiceError
 from backend.services.itinerary_service import generate_itinerary
 from backend.services.map_service import enrich_itinerary_coordinates
 from backend.services.optimization_service import optimize_itinerary
+from backend.services.storage_service import USER_PROFILE_PATH, load_json_state
 from backend.services.weather_service import fetch_weather_report
 from config.settings import COLD_PLACES
 from frontend.components.chatbot_view import render_chatbot_view
@@ -52,6 +53,16 @@ def _wants_snow(destination: str, interests: list[str]) -> bool:
 
 def main() -> None:
     """Run the Route AI Streamlit application."""
+    if not st.session_state.get("profile_loaded"):
+        profile = load_json_state(
+            USER_PROFILE_PATH,
+            {"default_origin": "Pune", "default_currency": "INR", "minimal_dark_mode": False},
+        )
+        st.session_state.setdefault("form_origin", profile.get("default_origin", "Pune"))
+        st.session_state.setdefault("currency", profile.get("default_currency", "INR"))
+        st.session_state.setdefault("minimal_dark_mode", bool(profile.get("minimal_dark_mode", False)))
+        st.session_state.profile_loaded = True
+
     st.session_state.setdefault("active_page", "Dashboard")
     if "pending_page" in st.session_state:
         st.session_state.active_page = st.session_state.pop("pending_page")

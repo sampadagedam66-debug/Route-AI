@@ -76,7 +76,12 @@ def _render_voice_planner() -> None:
                     st.session_state.form_ret_date = dep + timedelta(days=extracted.duration_days - 1)
                 if extracted.travel_style in TRAVEL_STYLES:
                     st.session_state.form_style = extracted.travel_style
-                st.success("Applied extracted details! Review the form below and click Create My Journey.")
+                valid_interests = [i for i in extracted.interests if i in INTEREST_OPTIONS]
+                if valid_interests:
+                    st.session_state.form_interests = valid_interests
+                st.session_state.voice_extraction = None
+                st.toast("Applied voice details to planner!", icon="🎙️")
+                st.rerun()
 
 
 def render_planner_form() -> Optional[TripRequest]:
@@ -91,6 +96,8 @@ def render_planner_form() -> Optional[TripRequest]:
     st.session_state.setdefault("form_travelers", 2)
     st.session_state.setdefault("form_budget_inr", 35000)
     st.session_state.setdefault("form_style", "Balanced")
+    st.session_state.setdefault("form_pace", "Relaxed")
+    st.session_state.setdefault("form_interests", [])
 
     submitted_request: Optional[TripRequest] = None
 
@@ -171,12 +178,13 @@ def render_planner_form() -> Optional[TripRequest]:
                 "Itinerary Pace",
                 ["Relaxed", "Activity-focused"],
                 horizontal=True,
+                key="form_pace",
             )
 
         st.markdown("#### 3. Style, Stay & Transit")
         i1, i2, i3 = st.columns(3)
         with i1:
-            interests = st.multiselect("Your Interests", INTEREST_OPTIONS)
+            interests = st.multiselect("Your Interests", INTEREST_OPTIONS, key="form_interests")
         with i2:
             accommodation = st.selectbox("Accommodation Preference", ACCOMMODATION_OPTIONS)
         with i3:

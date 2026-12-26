@@ -64,20 +64,21 @@ def render_chatbot_view() -> None:
     with qa1:
         if st.button("Reduce Budget (-15%)", use_container_width=True):
             new_budget = max(1000, int(round(req.total_budget_inr * 0.85)))
-            req.total_budget_inr = new_budget
-            st.session_state.trip_request = req
-            st.session_state.budget_breakdown = calculate_budget_breakdown(req)
+            updated_req = req.model_copy(update={"total_budget_inr": new_budget})
             try:
-                updated = refine_itinerary(
+                updated_plan = refine_itinerary(
                     plan,
-                    req,
+                    updated_req,
                     f"Reduce estimated daily expenses by ~15% (new target {format_currency(new_budget, currency)}) using cost-saving local alternatives.",
                 )
-                st.session_state.itinerary_plan = updated
             except GeminiServiceError as err:
                 st.error(err.user_message)
-            st.toast(f"Budget reduced to {format_currency(new_budget, currency)}!", icon="💰")
-            st.rerun()
+            else:
+                st.session_state.trip_request = updated_req
+                st.session_state.budget_breakdown = calculate_budget_breakdown(updated_req)
+                st.session_state.itinerary_plan = updated_plan
+                st.toast(f"Budget reduced to {format_currency(new_budget, currency)}!", icon="💰")
+                st.rerun()
 
     with qa2:
         if st.button("Optimise Route", use_container_width=True):
@@ -122,6 +123,21 @@ def render_chatbot_view() -> None:
     for msg in history:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
+
+    last_user_msg = next((m["content"] for m in reversed(history) if m.get("role") == "user"), None)
+    if last_user_msg:
+        if st.button("Apply Last Chat Request to Itinerary ✨", use_container_width=True):
+            with st.spinner("Updating your itinerary from chat request..."):
+                try:
+                    updated_plan = refine_itinerary(plan, req, last_user_msg)
+                    center, _ = enrich_itinerary_coordinates(updated_plan, req.destination, max_geocodes=6)
+                except GeminiServiceError as err:
+                    st.error(err.user_message)
+                else:
+                    st.session_state.itinerary_plan = updated_plan
+                    st.session_state.map_center = center
+                    st.toast("Itinerary updated from Copilot chat!", icon="✅")
+                    st.rerun()
 
     typed_input = st.chat_input("Ask your Copilot to adjust days, cut costs, or suggest hidden gems...")
     user_prompt = typed_input or queued_question

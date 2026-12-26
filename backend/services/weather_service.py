@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import functools
 from datetime import date, timedelta
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
@@ -66,6 +67,24 @@ def geocode_city_open_meteo(destination: str) -> Optional[Tuple[str, float, floa
         return None
 
 
+@functools.lru_cache(maxsize=64)
+def _fetch_open_meteo_daily(lat_round: float, lon_round: float, day_key: str) -> Dict[str, Any]:
+    """Cached Open-Meteo 7-day forecast fetch keyed by rounded coordinates and date."""
+    resp = requests.get(
+        _FORECAST_URL,
+        params={
+            "latitude": lat_round,
+            "longitude": lon_round,
+            "daily": "weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+            "timezone": "auto",
+            "forecast_days": 7,
+        },
+        timeout=10,
+    )
+    resp.raise_for_status()
+    return resp.json().get("daily") or {}
+
+
 def fetch_weather_report(
     destination: str,
     departure_date: date,
@@ -116,19 +135,7 @@ def fetch_weather_report(
         )
 
     try:
-        resp = requests.get(
-            _FORECAST_URL,
-            params={
-                "latitude": lat,
-                "longitude": lon,
-                "daily": "weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-                "timezone": "auto",
-                "forecast_days": 7,
-            },
-            timeout=10,
-        )
-        resp.raise_for_status()
-        daily_raw = resp.json().get("daily") or {}
+        daily_raw = _fetch_open_meteo_daily(round(lat, 3), round(lon, 3), today.isoformat())
         dates = daily_raw.get("time", [])
         t_min = daily_raw.get("temperature_2m_min", [])
         t_max = daily_raw.get("temperature_2m_max", [])

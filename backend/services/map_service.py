@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 import math
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import quote_plus
@@ -27,12 +28,13 @@ _DAY_COLORS = [
 ]
 
 
-def geocode_nominatim(query: str) -> Optional[Tuple[float, float]]:
-    """Geocode a place name using OpenStreetMap Nominatim."""
+@functools.lru_cache(maxsize=256)
+def _geocode_nominatim_cached(normalized_query: str) -> Optional[Tuple[float, float]]:
+    """Cached Nominatim lookup to respect public rate limits and speed up reruns."""
     try:
         resp = requests.get(
             _NOMINATIM_URL,
-            params={"q": query, "format": "json", "limit": 1},
+            params={"q": normalized_query, "format": "json", "limit": 1},
             headers=_HEADERS,
             timeout=6,
         )
@@ -41,8 +43,16 @@ def geocode_nominatim(query: str) -> Optional[Tuple[float, float]]:
         if items:
             return float(items[0]["lat"]), float(items[0]["lon"])
     except Exception as exc:
-        logger.debug("Nominatim lookup failed for '%s': %s", query, type(exc).__name__)
+        logger.debug("Nominatim lookup failed for '%s': %s", normalized_query, type(exc).__name__)
     return None
+
+
+def geocode_nominatim(query: str) -> Optional[Tuple[float, float]]:
+    """Geocode a place name using OpenStreetMap Nominatim (cached)."""
+    cleaned = " ".join((query or "").strip().lower().split())
+    if not cleaned:
+        return None
+    return _geocode_nominatim_cached(cleaned)
 
 
 def enrich_itinerary_coordinates(
